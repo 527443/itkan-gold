@@ -1,0 +1,32 @@
+/* STEM Connections: mentor roster as readable cards (small headshot beside
+   name and role, lesson underneath) instead of the kit's centred portrait tiles. */
+#stem-connections .people { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+#stem-connections .person {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 1rem;
+  grid-template-areas: "photo name" "photo role" "note note";
+  grid-template-rows: auto 1fr auto;
+  text-align: left; border-top: 3px solid var(--rule); padding-top: 1rem;
+}
+#stem-connections .person img,
+#stem-connections .person-initial { grid-area: photo; width: 84px; height: 84px; border-radius: 50%; }
+#stem-connections .person-initial { font-size: 2.4rem; }
+#stem-connections .person-name { grid-area: name; align-self: end; margin: 0 0 0.25rem; font-size: 1.5rem; }
+#stem-connections .person-role { grid-area: role; align-self: start; line-height: 1.45; }
+#stem-connections .person-note {
+  grid-area: note; margin-top: 0.8rem;
+  font-family: var(--f-body); font-style: normal; font-size: 0.98rem; line-height: 1.5; color: var(--ink);
+}
+
+/* how mentors were acquired: share bars (values from the PDF's chart) */
+#stem-connections .steps p { margin: 0; }
+#stem-connections .share { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.85rem; margin-top: 0.6rem; }
+#stem-connections .share-bar { flex: 1 1 8rem; height: 0.6rem; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--paper-light); overflow: hidden; }
+#stem-connections .share-fill { display: block; height: 100%; background: var(--gold); border-right: 1.5px solid var(--rule); }
+#stem-connections .share-fill--outreach { width: 50%; }
+#stem-connections .share-fill--networking { width: 41.7%; }
+#stem-connections .share-fill--alumni { width: 8.3%; }
+#stem-connections .share-num { font-family: var(--f-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+#stem-connections .fig--photo img { max-width: 322px; }
+
+#stem-connections .card--ink + .fig--photo { margin-top: var(--gap); }

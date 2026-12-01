@@ -1,0 +1,8 @@
+/* Finances: small spacing fixes inside the two ledger cards */
+#finances .stat { display: flex; flex-direction: column-reverse; }
+#finances .stat-num { margin: 0; }
+#finances .stat-label { margin-top: 0.4rem; }
+#finances .card ul + .kicker { margin-top: 1.25rem; }
+#finances .card .tags { margin-bottom: 1.25rem; }
+#finances .card h4 { margin-top: 1rem; }
+#finances .card ul:last-child { margin-bottom: 0; }

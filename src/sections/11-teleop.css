@@ -1,0 +1,10 @@
+#teleop .lede { margin-top: 0.25rem; }
+#teleop .card h4 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+
+/* Code screenshot: keep at native size, framed like a listing */
+#teleop .fig--code img { max-width: 513px; border: 2.5px solid var(--rule); border-radius: 8px; background: #fff; }
+
+/* Three cards need room; drop to one column before the kit's two-column step leaves an orphan */
+@media (max-width: 980px) {
+  #teleop .cols-3 { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,9 @@
+/* Outreach: alternate photo side on wide screens; text always first on narrow ones */
+@media (min-width: 721px) {
+  #outreach .event:nth-of-type(even) .fig { order: -1; }
+}
+#outreach .event + .event { border-top: 1px solid var(--rule); padding-top: var(--gap); }
+#outreach .stats { margin-top: 1rem; }
+#outreach .stat { display: flex; flex-direction: column-reverse; }
+#outreach .stat-num { margin: 0; }
+#outreach .stat-label { margin-top: 0.4rem; }

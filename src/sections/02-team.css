@@ -1,0 +1,20 @@
+#team .team-points {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap);
+  font-family: var(--f-label); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.25;
+}
+#team .team-points li { margin: 0; padding-top: 0.75rem; border-top: 3px solid var(--gold); }
+@media (max-width: 720px) {
+  #team .team-points { grid-template-columns: 1fr; gap: 0.9rem; }
+}
+/* Five coaches on one line and students four by two on wide screens */
+@media (min-width: 900px) {
+  #team .people--coaches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #team .people--students { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Two portraits per row on phones instead of one very large one */
+@media (max-width: 480px) {
+  #team .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  #team .person-name { font-size: 1.35rem; }
+  #team .person-note { font-size: 0.98rem; }
+}

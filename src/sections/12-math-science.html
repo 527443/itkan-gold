@@ -1,0 +1,103 @@
+<section class="section" id="math-science">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="section-no">No. 12</span>
+      <h2>Math and Science</h2>
+      <span class="team-tag">GOLD 28920</span>
+    </header>
+
+    <div class="cols-2 cols-2--wide-l center">
+      <div>
+        <span class="kicker">Mathematics in programming</span>
+        <h3>How Our Robot Aims</h3>
+        <p class="lede">Our robot uses Limelight 3A to find the hive's upward-facing cell and automatically aligns to it. It calculates the distance, uses our projectile-motion model to find the launch velocity, converts that to flywheel RPM, and holds that speed with a PID controller before launching the pollen.</p>
+        <p class="prose">All of this runs at the same time, so we score from anywhere on our side of the field, and our driver can focus on driving.</p>
+      </div>
+      <figure class="fig fig--photo fig--hive">
+        <img src="assets/img/p12-x1278.webp" width="301" height="427" loading="lazy" alt="Photo of the hive on a BIOBUZZ competition field: a clear, blue-framed hexagonal goal with AprilTags along its rim, standing above a yellow FIRST Tech Challenge BIOBUZZ banner, with blue and yellow perforated balls in the foreground.">
+      </figure>
+    </div>
+
+    <div class="pipeline">
+      <span class="kicker">The aiming loop</span>
+      <ol class="flow">
+        <li><span>Input</span></li>
+        <li><span>Distance calculation</span></li>
+        <li><span>Velocity model</span></li>
+        <li><span>RPM conversion</span></li>
+        <li><span>Shooter control</span></li>
+        <li><span>Launch</span></li>
+        <li><span>Hive tips</span></li>
+        <li><span>Retarget</span></li>
+      </ol>
+    </div>
+
+    <div class="card card--square">
+      <span class="kicker">Science</span>
+      <h3>Projectile Motion Model</h3>
+      <p class="prose">We model the flywheel speed for any distance instead of tuning by trial and error.</p>
+      <div class="cols-2 cols-2--wide-r model">
+        <ul>
+          <li>Measured hive cell height: h<sub>2</sub> ≈ 0.371 m</li>
+          <li>Shooter exit height h<sub>1</sub>, launch angle θ, distance to hive d</li>
+          <li>g = 9.81 m/s<sup>2</sup></li>
+          <li>r = wheel radius, k = measured transfer efficiency</li>
+        </ul>
+        <div>
+          <h4>Exit velocity from the range equation</h4>
+          <p class="formula">v = d · √g / [2cos<sup>2</sup>θ (d tanθ + h<sub>1</sub> − h<sub>2</sub>)]</p>
+          <h4>Converted to flywheel RPM</h4>
+          <p class="formula">RPM = (v / k) / (2πr) × 60</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cols-2 cols-2--wide-l">
+      <div class="card stack">
+        <div>
+          <span class="kicker">Mathematics in CAD</span>
+          <h3>Intake: compliant star wheels</h3>
+          <p>The star wheels sit a fixed gap D apart. Compression is how much a ball must squeeze to fit through that gap:</p>
+          <p class="formula">c = d − D</p>
+          <p class="formula">% compression = c / d × 100</p>
+          <p>One gap has to grip the smaller pollen (c &gt; 0) without jamming the larger nectar. The flexible star wheel spokes absorb the extra 0.6 in, so a single intake picks up both.</p>
+        </div>
+        <dl class="stats">
+          <div class="stat">
+            <dt class="stat-label">Pollen: 3.0 − 2.75 = 0.25 in</dt>
+            <dd class="stat-num">8%</dd>
+          </div>
+          <div class="stat">
+            <dt class="stat-label">Nectar: 3.6 − 2.75 = 0.85 in</dt>
+            <dd class="stat-num">24%</dd>
+          </div>
+        </dl>
+        <div>
+          <h4>Transfer</h4>
+          <p>Gap D = 2.75 in compresses both balls (c = d − D) so they stay controlled on the way to the shooter.</p>
+        </div>
+        <div>
+          <h4>Hood &amp; shooter</h4>
+          <p>The hood compresses both balls against the flywheel (c = d − D) so every shot leaves at the same speed.</p>
+        </div>
+      </div>
+
+      <div class="stack-lg">
+        <div class="card card--ink stack">
+          <div>
+            <span class="kicker">Physics in CAD</span>
+            <h3>A heavier flywheel</h3>
+            <p>We added weight to our flywheel to keep each shot consistent. The extra mass stops the flywheel from slowing down when a pollen or nectar passes through, so every ball leaves at the same speed instead of some falling short and others flying too high.</p>
+          </div>
+          <figure class="fig fig--shooter">
+            <img src="assets/img/p12-x1284.webp" width="322" height="246" loading="lazy" alt="Close-up photo looking down into the shooter: a yellow perforated ball held between a black flywheel on the left and a white 3D-printed hood piece on the right, inside a black printed housing.">
+          </figure>
+        </div>
+        <div class="note note--lesson">
+          <span class="kicker">Lesson learned</span>
+          <p>Our shots were inconsistent, with some going too low and some too high, so we added weight to the flywheel to keep its speed steady.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

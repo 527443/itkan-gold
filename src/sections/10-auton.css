@@ -1,0 +1,20 @@
+/* Stats: number above its label, and cell rules that survive wrapping */
+#auton .stats { overflow: hidden; }
+#auton .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 -1px -1px 0; }
+#auton .stat dd { margin: 0; white-space: nowrap; }
+#auton .stat:first-child { background: var(--ink); }
+#auton .stat:first-child .stat-num { color: var(--gold); }
+#auton .stat:first-child .stat-label { color: var(--gold-pale); }
+
+/* The source images are small; do not stretch them past their pixels */
+#auton .fig--path img { max-width: 330px; margin-inline: auto; }
+#auton .fig--robot img { max-width: 431px; }
+#auton .fig--pods img { max-width: 404px; margin-inline: auto; border: 2px solid var(--gold); }
+
+#auton .formula { font-size: clamp(1.15rem, 2.6vw, 1.7rem); text-align: center; margin: 0; }
+#auton .steps sup { line-height: 0; }
+#auton .card--ink p { max-width: 62ch; }
+
+@media (min-width: 721px) and (max-width: 980px) {
+  #auton .fig--robot { grid-column: 1 / -1; }
+}

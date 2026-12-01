@@ -1,0 +1,23 @@
+/* One row per goal: the aim, its photo, and what came of it */
+#goals .goal {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: var(--gap); align-items: center;
+  padding-block: var(--gap); border-bottom: 1px solid var(--rule);
+}
+#goals .goal:first-child { padding-top: 0; }
+#goals .goal:last-child { border-bottom: 0; padding-bottom: 0; }
+#goals .goal ul { margin-bottom: 0; }
+#goals .goal .fig img { aspect-ratio: 4 / 3; object-fit: cover; }
+#goals .goal-result { border-left: 6px solid var(--gold); padding-left: 1rem; }
+#goals .goal-result p { margin-bottom: 0.75rem; }
+#goals .goal-daily .lede { max-width: none; }
+
+@media (max-width: 860px) {
+  #goals .goal { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  #goals .goal .fig { grid-column: 1 / -1; order: -1; }
+  #goals .goal .fig img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 560px) {
+  #goals .goal { grid-template-columns: 1fr; gap: 1rem; }
+  #goals .goal .fig img { aspect-ratio: 4 / 3; }
+}

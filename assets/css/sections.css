@@ -1,0 +1,255 @@
+/* 02-team.css */
+#team .team-points {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap);
+  font-family: var(--f-label); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.25;
+}
+#team .team-points li { margin: 0; padding-top: 0.75rem; border-top: 3px solid var(--gold); }
+@media (max-width: 720px) {
+  #team .team-points { grid-template-columns: 1fr; gap: 0.9rem; }
+}
+/* Five coaches on one line and students four by two on wide screens */
+@media (min-width: 900px) {
+  #team .people--coaches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #team .people--students { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Two portraits per row on phones instead of one very large one */
+@media (max-width: 480px) {
+  #team .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  #team .person-name { font-size: 1.35rem; }
+  #team .person-note { font-size: 0.98rem; }
+}
+
+/* 03-goals.css */
+/* One row per goal: the aim, its photo, and what came of it */
+#goals .goal {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: var(--gap); align-items: center;
+  padding-block: var(--gap); border-bottom: 1px solid var(--rule);
+}
+#goals .goal:first-child { padding-top: 0; }
+#goals .goal:last-child { border-bottom: 0; padding-bottom: 0; }
+#goals .goal ul { margin-bottom: 0; }
+#goals .goal .fig img { aspect-ratio: 4 / 3; object-fit: cover; }
+#goals .goal-result { border-left: 6px solid var(--gold); padding-left: 1rem; }
+#goals .goal-result p { margin-bottom: 0.75rem; }
+#goals .goal-daily .lede { max-width: none; }
+
+@media (max-width: 860px) {
+  #goals .goal { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  #goals .goal .fig { grid-column: 1 / -1; order: -1; }
+  #goals .goal .fig img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 560px) {
+  #goals .goal { grid-template-columns: 1fr; gap: 1rem; }
+  #goals .goal .fig img { aspect-ratio: 4 / 3; }
+}
+
+/* 04-skills.css */
+/* The status badge is ink-on-ink inside the dark card; flip it to gold */
+#skills .card--ink .status { background: var(--gold); color: var(--ink); }
+#skills .card--ink h3 { font-style: italic; }
+/* Captioned trio: same crop so the captions line up */
+#skills .gallery .fig img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* 05-innovate.css */
+#innovate .lede { max-width: none; }
+#innovate .flap-impact {
+  margin-top: var(--gap); padding-top: 1rem; border-top: 1px solid var(--gold);
+  font-family: var(--f-label); font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.3;
+}
+#innovate .flap-impact a { text-decoration-color: var(--gold); }
+#innovate .flap-impact a:hover { color: var(--gold); }
+/* The sub-heading rule sits directly above; one rule is enough */
+#innovate .pullquote { border-top: 0; padding-top: 0; }
+
+/* 06-iterations.css */
+#iterations .iter { border-top: 3px solid var(--rule); padding-top: var(--gap); scroll-margin-top: 4.5rem; }
+#iterations .iter > * + * { margin-top: var(--gap); }
+#iterations .iter-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+#iterations .iter-no {
+  font-family: var(--f-display); font-weight: 900; line-height: 0.85;
+  font-size: clamp(3.5rem, 9vw, 6rem); color: var(--gold-deep);
+}
+#iterations .iter-head h3 { margin: 0; text-transform: uppercase; letter-spacing: 0.02em; }
+#iterations .iter-head .label { margin: 0.15rem 0 0; }
+#iterations .iter-head .status { margin-left: auto; }
+#iterations .iter-figs { display: grid; gap: var(--gap); }
+#iterations .iter-figs .fig--cad img { max-height: 300px; }
+@media (min-width: 480px) and (max-width: 720px) {
+  #iterations .iter-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 09-mechanisms.css */
+#mechanisms .stats dd { margin: 0; }
+#mechanisms .stats .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+#mechanisms .stats .stat-label { margin: 0.4rem 0 0; }
+#mechanisms .fig--frame { display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 980px) and (min-width: 721px) {
+  #mechanisms .cols-3 { grid-template-columns: 1fr; }
+}
+
+/* 10-auton.css */
+/* Stats: number above its label, and cell rules that survive wrapping */
+#auton .stats { overflow: hidden; }
+#auton .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 -1px -1px 0; }
+#auton .stat dd { margin: 0; white-space: nowrap; }
+#auton .stat:first-child { background: var(--ink); }
+#auton .stat:first-child .stat-num { color: var(--gold); }
+#auton .stat:first-child .stat-label { color: var(--gold-pale); }
+
+/* The source images are small; do not stretch them past their pixels */
+#auton .fig--path img { max-width: 330px; margin-inline: auto; }
+#auton .fig--robot img { max-width: 431px; }
+#auton .fig--pods img { max-width: 404px; margin-inline: auto; border: 2px solid var(--gold); }
+
+#auton .formula { font-size: clamp(1.15rem, 2.6vw, 1.7rem); text-align: center; margin: 0; }
+#auton .steps sup { line-height: 0; }
+#auton .card--ink p { max-width: 62ch; }
+
+@media (min-width: 721px) and (max-width: 980px) {
+  #auton .fig--robot { grid-column: 1 / -1; }
+}
+
+/* 11-teleop.css */
+#teleop .lede { margin-top: 0.25rem; }
+#teleop .card h4 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+
+/* Code screenshot: keep at native size, framed like a listing */
+#teleop .fig--code img { max-width: 513px; border: 2.5px solid var(--rule); border-radius: 8px; background: #fff; }
+
+/* Three cards need room; drop to one column before the kit's two-column step leaves an orphan */
+@media (max-width: 980px) {
+  #teleop .cols-3 { grid-template-columns: 1fr; }
+}
+
+/* 12-math-science.css */
+/* Small source photos: never stretch past their pixels */
+#math-science .fig--hive img { max-width: 301px; margin-inline: auto; border-radius: var(--radius); }
+#math-science .fig--shooter img { max-width: 322px; margin-inline: auto; border: 2px solid var(--gold); border-radius: var(--radius); }
+
+/* Pipeline band */
+#math-science .pipeline { border-top: 3px solid var(--rule); border-bottom: 3px solid var(--rule); padding: 1rem 0 1.1rem; }
+
+/* Equations get room */
+#math-science .formula { font-size: clamp(0.95rem, 1.9vw, 1.2rem); line-height: 1.9; }
+#math-science .formula sub, #math-science .formula sup { line-height: 0; font-size: 0.7em; }
+#math-science .model { margin-top: 1rem; }
+#math-science .model ul { font-family: var(--f-mono); font-size: 0.9rem; list-style: none; padding: 0; margin: 0; }
+#math-science .model li { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); margin: 0; }
+#math-science .model li:first-child { border-top: 1px solid var(--rule); }
+#math-science .model h4 + .formula { margin-top: 0.4rem; }
+#math-science .model .formula + h4 { margin-top: 1.1rem; }
+
+/* Stats: number above its label, rules that survive wrapping */
+#math-science .stats { overflow: hidden; }
+#math-science .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 -1px -1px 0; }
+#math-science .stat dd { margin: 0; }
+#math-science .stat-label { letter-spacing: 0.06em; text-transform: none; font-size: 0.8rem; }
+
+/* 13-outreach.css */
+/* Outreach: alternate photo side on wide screens; text always first on narrow ones */
+@media (min-width: 721px) {
+  #outreach .event:nth-of-type(even) .fig { order: -1; }
+}
+#outreach .event + .event { border-top: 1px solid var(--rule); padding-top: var(--gap); }
+#outreach .stats { margin-top: 1rem; }
+#outreach .stat { display: flex; flex-direction: column-reverse; }
+#outreach .stat-num { margin: 0; }
+#outreach .stat-label { margin-top: 0.4rem; }
+
+/* 14-sustain.css */
+/* Sustain: the knowledge pipeline, rebuilt as a diagram.
+   Three sources feed Gold 28920, which feeds three recipients. */
+#sustain .stat { display: flex; flex-direction: column-reverse; }
+#sustain .stat-num { margin: 0; }
+#sustain .stat-label { margin-top: 0.4rem; }
+#sustain .steps p { margin: 0; align-self: center; }
+
+#sustain .pipe { --pg: 0.75rem; --stub: 1.4rem; --line: 2px solid var(--rule); text-align: center; display: flex; flex-direction: column; justify-content: center; }
+#sustain .pipe .kicker { margin: 0; }
+#sustain .pipe-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pg); list-style: none; padding: 0; margin: 0; }
+#sustain .pipe-row li,
+#sustain .pipe-core {
+  position: relative; margin: 0; padding: 0.7rem 0.5rem;
+  border: 2px solid var(--rule); border-radius: 8px; background: var(--gold-pale);
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(0.95rem, 1.5vw, 1.15rem); line-height: 1.15;
+  display: grid; place-items: center; overflow-wrap: anywhere;
+}
+#sustain .pipe-row li::after,
+#sustain .pipe-core::before,
+#sustain .pipe-core::after { content: ""; position: absolute; left: 50%; margin-left: -1px; height: calc(var(--stub) + 2px); border-left: var(--line); }
+
+/* sources: stub down from each box, joined by one horizontal rule */
+#sustain .pipe-row--in { margin-top: 0.6rem; padding-bottom: var(--stub); }
+#sustain .pipe-row--in li::after { top: 100%; }
+#sustain .pipe-row--in::after,
+#sustain .pipe-row--out::before {
+  content: ""; position: absolute; border-top: var(--line);
+  left: calc((100% - 2 * var(--pg)) / 6); right: calc((100% - 2 * var(--pg)) / 6);
+}
+#sustain .pipe-row--in::after { bottom: 0; }
+
+/* the team in the middle */
+#sustain .pipe-core {
+  width: min(100%, 16rem); margin: var(--stub) auto; padding: 0.9rem 1rem;
+  background: var(--ink); color: var(--gold); letter-spacing: 0.06em; font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+#sustain .pipe-core::before { bottom: 100%; }
+#sustain .pipe-core::after { top: 100%; }
+
+/* recipients: horizontal rule, then a stub down into each box */
+#sustain .pipe-row--out { margin-bottom: 0.6rem; padding-top: var(--stub); }
+#sustain .pipe-row--out::before { top: 0; }
+#sustain .pipe-row--out li::after { bottom: 100%; }
+#sustain .pipe figcaption { padding-top: 1rem; }
+
+/* narrow screens: one column, a single spine through the team box */
+@media (max-width: 560px) {
+  #sustain .pipe-row { grid-template-columns: 1fr; gap: 0.4rem; padding: 0; }
+  #sustain .pipe-row::before, #sustain .pipe-row::after, #sustain .pipe-row li::after { display: none; }
+}
+
+/* 15-finances.css */
+/* Finances: small spacing fixes inside the two ledger cards */
+#finances .stat { display: flex; flex-direction: column-reverse; }
+#finances .stat-num { margin: 0; }
+#finances .stat-label { margin-top: 0.4rem; }
+#finances .card ul + .kicker { margin-top: 1.25rem; }
+#finances .card .tags { margin-bottom: 1.25rem; }
+#finances .card h4 { margin-top: 1rem; }
+#finances .card ul:last-child { margin-bottom: 0; }
+
+/* 16-stem-connections.css */
+/* STEM Connections: mentor roster as readable cards (small headshot beside
+   name and role, lesson underneath) instead of the kit's centred portrait tiles. */
+#stem-connections .people { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+#stem-connections .person {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 1rem;
+  grid-template-areas: "photo name" "photo role" "note note";
+  grid-template-rows: auto 1fr auto;
+  text-align: left; border-top: 3px solid var(--rule); padding-top: 1rem;
+}
+#stem-connections .person img,
+#stem-connections .person-initial { grid-area: photo; width: 84px; height: 84px; border-radius: 50%; }
+#stem-connections .person-initial { font-size: 2.4rem; }
+#stem-connections .person-name { grid-area: name; align-self: end; margin: 0 0 0.25rem; font-size: 1.5rem; }
+#stem-connections .person-role { grid-area: role; align-self: start; line-height: 1.45; }
+#stem-connections .person-note {
+  grid-area: note; margin-top: 0.8rem;
+  font-family: var(--f-body); font-style: normal; font-size: 0.98rem; line-height: 1.5; color: var(--ink);
+}
+
+/* how mentors were acquired: share bars (values from the PDF's chart) */
+#stem-connections .steps p { margin: 0; }
+#stem-connections .share { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.85rem; margin-top: 0.6rem; }
+#stem-connections .share-bar { flex: 1 1 8rem; height: 0.6rem; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--paper-light); overflow: hidden; }
+#stem-connections .share-fill { display: block; height: 100%; background: var(--gold); border-right: 1.5px solid var(--rule); }
+#stem-connections .share-fill--outreach { width: 50%; }
+#stem-connections .share-fill--networking { width: 41.7%; }
+#stem-connections .share-fill--alumni { width: 8.3%; }
+#stem-connections .share-num { font-family: var(--f-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+
+#stem-connections .fig--photo img { max-width: 322px; }
+
+#stem-connections .card--ink + .fig--photo { margin-top: var(--gap); }

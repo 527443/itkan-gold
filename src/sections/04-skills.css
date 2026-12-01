@@ -1,0 +1,5 @@
+/* The status badge is ink-on-ink inside the dark card; flip it to gold */
+#skills .card--ink .status { background: var(--gold); color: var(--ink); }
+#skills .card--ink h3 { font-style: italic; }
+/* Captioned trio: same crop so the captions line up */
+#skills .gallery .fig img { aspect-ratio: 4 / 3; object-fit: cover; }

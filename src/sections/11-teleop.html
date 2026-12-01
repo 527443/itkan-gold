@@ -1,0 +1,86 @@
+<section class="section" id="teleop">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="section-no">No. 11</span>
+      <h2>TeleOp</h2>
+      <span class="team-tag">GOLD 28920</span>
+    </header>
+
+    <div>
+      <span class="kicker">Three versions, three fixes</span>
+      <h3>TeleOp Development: Iterating Through Challenges</h3>
+      <p class="lede">Our TeleOp program went through several versions. We treated each problem we found as something to understand and fix, not something to work around.</p>
+    </div>
+
+    <div class="cols-3 stretch">
+      <article class="card stack">
+        <div>
+          <span class="status">Iteration 1</span>
+        </div>
+        <h4>Basic Control</h4>
+        <div class="note note--problem">
+          <span class="kicker">Problem</span>
+          <p>Our first version drove the robot and ran the intake at a fixed speed. In testing, the intake often jammed and shot game elements out when it ran at full power.</p>
+        </div>
+        <div class="note note--solution">
+          <span class="kicker">Fix</span>
+          <p>We switched the intake to trigger control so the driver could set the speed and handle game elements carefully.</p>
+        </div>
+      </article>
+
+      <article class="card stack">
+        <div>
+          <span class="status">Iteration 2</span>
+        </div>
+        <h4>Driver Precision</h4>
+        <div class="note note--problem">
+          <span class="kicker">Problem</span>
+          <p>Drivers had trouble lining up accurately because the drivetrain was too sensitive at low speeds.</p>
+        </div>
+        <div class="note note--solution">
+          <span class="kicker">Fix</span>
+          <p>We added a slow-mode toggle and scaled the joystick input, which gave drivers fine control when lining up and full speed when crossing the field.</p>
+        </div>
+      </article>
+
+      <article class="card stack">
+        <div>
+          <span class="status">Iteration 3</span>
+        </div>
+        <h4>Real-Time Feedback</h4>
+        <div class="note note--problem">
+          <span class="kicker">Problem</span>
+          <p>When something went wrong during practice, we couldn't tell whether the cause was the code or the hardware.</p>
+        </div>
+        <div class="note note--solution">
+          <span class="kicker">Fix</span>
+          <p>We added telemetry that shows intake power and direction live on the Driver Hub, which made diagnosing problems much faster.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="cols-2 center">
+      <div class="card card--gold">
+        <h3>What We Learned</h3>
+        <p>Every problem showed us something about how our robot really behaves. Fixing problems at their source instead of avoiding them made our code more reliable and our drivers more confident, and it taught us that good engineering comes from testing, failing and improving.</p>
+      </div>
+      <figure class="fig fig--code">
+        <img src="assets/img/p11-x161.webp" width="513" height="257" loading="lazy" alt="Screenshot of Java TeleOp code. It gets a DcMotor named intake from the hardware map, sets its direction to forward and its zero-power behaviour to brake. In the loop, the right bumper sets intake power to 1.0 (intake in), the left bumper sets it to -1.0 (spit out), and otherwise power is 0 (stop).">
+        <figcaption>Intake control in the TeleOp loop: in, spit out, stop.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols-2 center">
+      <figure class="fig fig--cad">
+        <img src="assets/img/p11-x165.webp" width="588" height="443" loading="lazy" alt="CAD render of a robot with light blue side panels, a vertical stack of black wheels in a teal frame, mecanum wheels at the corners, and a red ball above the top of the wheel stack.">
+      </figure>
+      <figure class="fig fig--cad">
+        <img src="assets/img/p11-x162.webp" width="584" height="377" loading="lazy" alt="CAD render of the Itkan Gold robot with gold side plates marked ITKAN 28920, a blue shooter and blue gears on top, and a row of intake wheels across the front.">
+      </figure>
+    </div>
+
+    <blockquote class="pullquote">
+      <p>We didn't build a perfect robot on the first try. We built a team that <em>never stops improving it.</em></p>
+    </blockquote>
+  </div>
+</section>

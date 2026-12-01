@@ -1,0 +1,9 @@
+#innovate .lede { max-width: none; }
+#innovate .flap-impact {
+  margin-top: var(--gap); padding-top: 1rem; border-top: 1px solid var(--gold);
+  font-family: var(--f-label); font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.3;
+}
+#innovate .flap-impact a { text-decoration-color: var(--gold); }
+#innovate .flap-impact a:hover { color: var(--gold); }
+/* The sub-heading rule sits directly above; one rule is enough */
+#innovate .pullquote { border-top: 0; padding-top: 0; }

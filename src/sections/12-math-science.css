@@ -1,0 +1,22 @@
+/* Small source photos: never stretch past their pixels */
+#math-science .fig--hive img { max-width: 301px; margin-inline: auto; border-radius: var(--radius); }
+#math-science .fig--shooter img { max-width: 322px; margin-inline: auto; border: 2px solid var(--gold); border-radius: var(--radius); }
+
+/* Pipeline band */
+#math-science .pipeline { border-top: 3px solid var(--rule); border-bottom: 3px solid var(--rule); padding: 1rem 0 1.1rem; }
+
+/* Equations get room */
+#math-science .formula { font-size: clamp(0.95rem, 1.9vw, 1.2rem); line-height: 1.9; }
+#math-science .formula sub, #math-science .formula sup { line-height: 0; font-size: 0.7em; }
+#math-science .model { margin-top: 1rem; }
+#math-science .model ul { font-family: var(--f-mono); font-size: 0.9rem; list-style: none; padding: 0; margin: 0; }
+#math-science .model li { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); margin: 0; }
+#math-science .model li:first-child { border-top: 1px solid var(--rule); }
+#math-science .model h4 + .formula { margin-top: 0.4rem; }
+#math-science .model .formula + h4 { margin-top: 1.1rem; }
+
+/* Stats: number above its label, rules that survive wrapping */
+#math-science .stats { overflow: hidden; }
+#math-science .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 -1px -1px 0; }
+#math-science .stat dd { margin: 0; }
+#math-science .stat-label { letter-spacing: 0.06em; text-transform: none; font-size: 0.8rem; }

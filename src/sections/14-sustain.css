@@ -1,0 +1,50 @@
+/* Sustain: the knowledge pipeline, rebuilt as a diagram.
+   Three sources feed Gold 28920, which feeds three recipients. */
+#sustain .stat { display: flex; flex-direction: column-reverse; }
+#sustain .stat-num { margin: 0; }
+#sustain .stat-label { margin-top: 0.4rem; }
+#sustain .steps p { margin: 0; align-self: center; }
+
+#sustain .pipe { --pg: 0.75rem; --stub: 1.4rem; --line: 2px solid var(--rule); text-align: center; display: flex; flex-direction: column; justify-content: center; }
+#sustain .pipe .kicker { margin: 0; }
+#sustain .pipe-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pg); list-style: none; padding: 0; margin: 0; }
+#sustain .pipe-row li,
+#sustain .pipe-core {
+  position: relative; margin: 0; padding: 0.7rem 0.5rem;
+  border: 2px solid var(--rule); border-radius: 8px; background: var(--gold-pale);
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(0.95rem, 1.5vw, 1.15rem); line-height: 1.15;
+  display: grid; place-items: center; overflow-wrap: anywhere;
+}
+#sustain .pipe-row li::after,
+#sustain .pipe-core::before,
+#sustain .pipe-core::after { content: ""; position: absolute; left: 50%; margin-left: -1px; height: calc(var(--stub) + 2px); border-left: var(--line); }
+
+/* sources: stub down from each box, joined by one horizontal rule */
+#sustain .pipe-row--in { margin-top: 0.6rem; padding-bottom: var(--stub); }
+#sustain .pipe-row--in li::after { top: 100%; }
+#sustain .pipe-row--in::after,
+#sustain .pipe-row--out::before {
+  content: ""; position: absolute; border-top: var(--line);
+  left: calc((100% - 2 * var(--pg)) / 6); right: calc((100% - 2 * var(--pg)) / 6);
+}
+#sustain .pipe-row--in::after { bottom: 0; }
+
+/* the team in the middle */
+#sustain .pipe-core {
+  width: min(100%, 16rem); margin: var(--stub) auto; padding: 0.9rem 1rem;
+  background: var(--ink); color: var(--gold); letter-spacing: 0.06em; font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+#sustain .pipe-core::before { bottom: 100%; }
+#sustain .pipe-core::after { top: 100%; }
+
+/* recipients: horizontal rule, then a stub down into each box */
+#sustain .pipe-row--out { margin-bottom: 0.6rem; padding-top: var(--stub); }
+#sustain .pipe-row--out::before { top: 0; }
+#sustain .pipe-row--out li::after { bottom: 100%; }
+#sustain .pipe figcaption { padding-top: 1rem; }
+
+/* narrow screens: one column, a single spine through the team box */
+@media (max-width: 560px) {
+  #sustain .pipe-row { grid-template-columns: 1fr; gap: 0.4rem; padding: 0; }
+  #sustain .pipe-row::before, #sustain .pipe-row::after, #sustain .pipe-row li::after { display: none; }
+}
