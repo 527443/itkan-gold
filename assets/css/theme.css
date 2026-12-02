@@ -1,0 +1,67 @@
+/* Layout ideas borrowed from itkan.one, in the portfolio's own newspaper
+   colours and type: scrolling ticker, stats strip, buttons, big headlines. */
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block; font-family: var(--f-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; padding: 0.8rem 1.15rem; border: 2px solid var(--ink); white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn--ink { background: var(--ink); color: var(--gold-pale); }
+.btn--line { background: transparent; color: var(--ink); }
+.btn--gold { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--gold); color: var(--gold-pale); background: var(--ink); }
+.btn--gold:hover { background: var(--gold-pale); color: var(--ink); box-shadow: 4px 4px 0 #5a4a14; }
+.nav-cta { margin-left: 0.75rem; padding: 0.5rem 0.85rem; font-size: 0.7rem; }
+.nav-links { margin-left: auto; }
+@media (max-width: 1420px) and (min-width: 901px) { .nav-links a { padding-inline: 0.4rem; font-size: 1rem; } .nav-inner { gap: 0.5rem; } }
+@media (max-width: 1120px) and (min-width: 901px) { .nav-cta { display: none; } }
+@media (max-width: 900px) { .nav-toggle { order: 3; margin-left: 0.5rem; } .nav-cta { margin-left: auto; } }
+@media (max-width: 400px) { .nav-cta { display: none; } .nav-toggle { margin-left: auto; } }
+
+/* ---------- ticker ---------- */
+.ticker { background: var(--ink); color: var(--paper); overflow: hidden; border-bottom: 3px solid var(--gold); }
+.ticker-track { display: flex; width: max-content; }
+.ticker ul { display: flex; align-items: baseline; list-style: none; margin: 0; padding: 0.85rem 0; flex-shrink: 0; }
+.ticker li { margin: 0; white-space: nowrap; font-family: var(--f-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #b9b2a6; display: flex; align-items: baseline; gap: 1rem; }
+.ticker li b { font-family: var(--f-display); font-weight: 900; font-size: 1.3rem; letter-spacing: 0.14em; color: var(--gold); }
+.ticker li::after { content: "◆"; color: var(--gold-deep); font-size: 0.7rem; margin: 0 2.25rem; }
+.ticker--foot { border-bottom: 0; border-top: 7px double var(--rule); background: var(--paper); color: var(--ink); }
+.ticker--foot li { color: var(--ink-soft); }
+.ticker--foot li b { color: var(--ink); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track { animation: ticker 48s linear infinite; }
+  .ticker--foot .ticker-track { animation-duration: 60s; animation-direction: reverse; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+}
+
+/* ---------- front page actions ---------- */
+.front-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0 1.5rem 1.4rem !important; margin: 0; font-style: normal !important; font-size: 1rem !important; }
+.front-est p:not(.front-actions) { padding-bottom: 1rem; }
+
+/* ---------- stats strip ---------- */
+.strip { border-top: 7px double var(--rule); padding-block: clamp(1.75rem, 4vw, 3rem); background: var(--paper-light); }
+.stats--hero { border: 0; background: none; gap: 0; grid-template-columns: repeat(4, 1fr); box-shadow: none; }
+.stats--hero .stat { background: none; text-align: center; display: flex; flex-direction: column; padding: 0.5rem 1rem; border-left: 1px solid var(--rule); }
+.stats--hero .stat:first-child { border-left: 0; }
+.stats--hero .stat-num { font-size: clamp(3rem, 8vw, 5.75rem); }
+.stats--hero .stat-label { font-size: clamp(0.62rem, 1.2vw, 0.8rem); letter-spacing: 0.22em; color: var(--gold-deep); font-weight: 600; margin-top: 0.6rem; }
+@media (max-width: 620px) {
+  .stats--hero { grid-template-columns: repeat(2, 1fr); row-gap: 1.25rem; }
+  .stats--hero .stat:nth-child(odd) { border-left: 0; }
+}
+
+/* ---------- section headlines: kicker on top, big headline with a full stop ---------- */
+.section-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.2rem 1.25rem; padding: 1.1rem 0 0.9rem; }
+.section-no { grid-column: 1 / -1; font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.section-head h2 { font-size: clamp(2.3rem, 7vw, 5rem); line-height: 0.98; }
+.section-head h2::after { content: "."; color: var(--gold); }
+.team-tag { margin: 0 0 0.5rem; }
+.footer-links { margin-top: 1.5rem !important; font-style: normal !important; }
+.section-head { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 720px) {
+  .section-head { grid-template-columns: minmax(0, 1fr); }
+  .section-head h2 { font-size: clamp(1.9rem, 9.5vw, 3rem); overflow-wrap: break-word; }
+  .team-tag { display: none; }
+}
