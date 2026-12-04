@@ -13,11 +13,18 @@
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--gold); color: var(--gold-pale); background: var(--ink); }
 .btn--gold:hover { background: var(--gold-pale); color: var(--ink); box-shadow: 4px 4px 0 #5a4a14; }
 .nav-cta { margin-left: 0.75rem; padding: 0.5rem 0.85rem; font-size: 0.7rem; }
+.nav-cta--2 { margin-left: 0.4rem; }
+/* the second slide show button sits on dark bars: outline it in gold */
+.nav .btn--ink, .footer .btn--ink { border-color: var(--gold); color: var(--gold); }
+.nav .btn--ink:hover, .footer .btn--ink:hover { background: var(--gold); color: var(--ink); box-shadow: 4px 4px 0 #5a4a14; }
+.footer-links .btn + .btn { margin-left: 0.5rem; }
 .nav-links { margin-left: auto; }
 @media (max-width: 1420px) and (min-width: 901px) { .nav-links a { padding-inline: 0.4rem; font-size: 1rem; } .nav-inner { gap: 0.5rem; } }
 @media (max-width: 1120px) and (min-width: 901px) { .nav-cta { display: none; } }
 @media (max-width: 900px) { .nav-toggle { order: 3; margin-left: 0.5rem; } .nav-cta { margin-left: auto; } }
 @media (max-width: 400px) { .nav-cta { display: none; } .nav-toggle { margin-left: auto; } }
+@media (max-width: 900px) { .nav-cta--2 { margin-left: 0.4rem; } }
+@media (max-width: 560px) { .nav-cta--2 { display: none; } }
 
 /* ---------- ticker ---------- */
 .ticker { background: var(--ink); color: var(--paper); overflow: hidden; border-bottom: 3px solid var(--gold); }

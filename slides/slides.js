@@ -1,5 +1,7 @@
 // Auto-playing, looping slide show.
 // Space or K: pause/play. Arrows: previous/next. F: full screen.
+// A deck whose play button has class "mode" shows it as an Auto / Manual switch:
+// in Manual a click on the slide steps forward, and ?auto=0 starts in Manual.
 (() => {
   const stage = document.getElementById("stage");
   const slides = [...document.querySelectorAll(".slide")];
@@ -18,7 +20,7 @@
   fit();
 
   /* mark what animates in on each slide, in reading order, one after another */
-  const PARTS = ".kicker, h2, .t-over, .t-name, .t-tag, .t-facts, .t-right, .bullets > li, .steps > li, .formula, .stats > div, .flow, .s-media, .people > li, .card, .foot-note, .pipe-row, .pipe-core, .pipe-arrow, blockquote, .q-foot, .q-link";
+  const PARTS = ".kicker, .hl-mast, .hl-no, h2, .hl-dek, .byline, .pull, .t-over, .t-name, .t-tag, .t-facts, .t-right, .bullets > li, .steps > li, .formula, .stats > div, .flow, .s-media, .people > li, .card, .foot-note, .pipe-row, .pipe-core, .pipe-arrow, blockquote, .q-foot, .q-link";
   slides.forEach((slide) => {
     const parts = [...slide.querySelectorAll(PARTS)].filter((el) => !el.parentElement.closest(".card"));
     const many = parts.length > 10;
@@ -45,7 +47,8 @@
   let index = -1;
   let elapsed = 0;
   let last = performance.now();
-  let playing = true;
+  const modeSwitch = playBtn.classList.contains("mode");
+  let playing = !(modeSwitch && new URLSearchParams(location.search).get("auto") === "0");
 
   const go = (n) => {
     const next = (n + slides.length) % slides.length;
@@ -67,8 +70,15 @@
     playing = on;
     last = performance.now();
     stage.classList.toggle("is-paused", !on);
-    playBtn.textContent = on ? "❚❚" : "▶";
-    playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
+    if (modeSwitch) {
+      playBtn.innerHTML = on ? "<i>▶</i> Auto" : "<i>❚❚</i> Manual";
+      playBtn.setAttribute("aria-pressed", String(on));
+      playBtn.title = on ? "Moving on by itself. Click for Manual." : "Stays put until you press › or click the slide. Click for Auto.";
+      if (!on && index >= 0) fills[index].firstChild.style.transform = "";
+    } else {
+      playBtn.textContent = on ? "❚❚" : "▶";
+      playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
+    }
   };
 
   const tick = (now) => {
@@ -99,6 +109,13 @@
     else if (e.key === "Home") go(0);
   });
 
+  // in Manual, a click on the slide goes forward
+  if (modeSwitch) {
+    document.getElementById("slides").addEventListener("click", (e) => {
+      if (!playing && !e.target.closest("a, button")) go(index + 1);
+    });
+  }
+
   /* swipe on touch screens */
   let x0 = null;
   stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -112,5 +129,6 @@
   // start on ?slide=N if given (1-based), otherwise the first
   const start = Number(new URLSearchParams(location.search).get("slide")) - 1;
   go(start >= 0 && start < slides.length ? start : 0);
+  setPlaying(playing);
   requestAnimationFrame(tick);
 })();
