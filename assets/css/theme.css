@@ -72,3 +72,25 @@
   .section-head h2 { font-size: clamp(1.9rem, 9.5vw, 3rem); overflow-wrap: break-word; }
   .team-tag { display: none; }
 }
+
+/* ---------- auto-scroll button (bottom left; back-to-top is bottom right) ---------- */
+.autoscroll {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 60; display: inline-flex; align-items: center; gap: 0.55rem;
+  font-family: var(--f-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.65rem 1rem 0.65rem 0.75rem; border: 2px solid var(--ink); border-radius: 999px; cursor: pointer;
+  background: var(--gold); color: var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+}
+.autoscroll:hover, .autoscroll:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); outline: none; }
+.autoscroll .as-icon { width: 0; height: 0; border-style: solid; border-width: 0.4rem 0 0.4rem 0.65rem; border-color: transparent transparent transparent currentColor; }
+.autoscroll[data-state="running"] { background: var(--ink); color: var(--gold); border-color: var(--gold); box-shadow: 4px 4px 0 var(--gold); }
+.autoscroll[data-state="running"] .as-icon, .autoscroll[data-state="paused"] .as-icon {
+  width: 0.65rem; height: 0.7rem; border: 0; border-left: 0.22rem solid currentColor; border-right: 0.22rem solid currentColor;
+}
+.autoscroll[data-state="paused"] { background: var(--paper-light); }
+@media (prefers-reduced-motion: no-preference) {
+  .autoscroll[data-state="running"] .as-icon { animation: as-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes as-pulse { 50% { opacity: 0.35; } }
+@media (max-width: 520px) { .autoscroll { font-size: 0.66rem; padding: 0.55rem 0.8rem 0.55rem 0.65rem; } }
+@media print { .autoscroll { display: none; } }

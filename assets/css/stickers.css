@@ -1,0 +1,72 @@
+/* Scrapbook stickers from the Canva portfolio (gold star, megaphone, sparkle stars, gold "!!")
+   plus matching hand-drawn ones. Shared by the website and both slide shows.
+
+   Use: <i class="stk stk--star" aria-hidden="true" style="--t:-20px; --r:-14px; --w:80px; --rot:12deg"></i>
+   inside any element; that element becomes the sticker's anchor.
+   --t / --r / --b / --l place it, --w sizes it, --rot tilts it. Add .stk--bob to let it float. */
+
+:where(:has(> .stk)) { position: relative; }
+
+.stk {
+  position: absolute; z-index: 4; pointer-events: none; display: block;
+  top: var(--t, auto); right: var(--r, auto); bottom: var(--b, auto); left: var(--l, auto);
+  width: var(--w, 72px); aspect-ratio: 1; rotate: var(--rot, 0deg);
+  background: center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1.5px rgb(43 36 22 / 0.22));
+}
+.stk--star      { background-image: url("../img/stickers/star.webp"); }
+.stk--megaphone { background-image: url("../img/stickers/megaphone.webp"); }
+.stk--sparkles  { background-image: url("../img/stickers/sparkles.webp"); }
+.stk--sparkle1  { background-image: url("../img/stickers/sparkle1.webp"); }
+.stk--exclaim   { background-image: url("../img/stickers/exclaim.webp"); }
+.stk--squiggle  { background-image: url("../img/stickers/squiggle.svg"); filter: none; }
+.stk--rays      { background-image: url("../img/stickers/rays.svg"); filter: none; }
+.stk--smiley    { background-image: url("../img/stickers/smiley.svg"); filter: none; }
+.stk--stick     { background-image: url("../img/stickers/stick.svg"); filter: none; }
+.stk--bulb      { background-image: url("../img/stickers/bulb.svg"); filter: none; }
+.stk--gear      { background-image: url("../img/stickers/gear.svg"); filter: none; }
+.stk--bee       { background-image: url("../img/stickers/bee.svg"); filter: none; }
+.stk--arrow     { background-image: url("../img/stickers/arrow.svg"); filter: none; }
+.stk--sparkle   { background-image: url("../img/stickers/sparkle.svg"); filter: none; }
+
+@keyframes stk-bob { 0%, 100% { translate: 0 -4px; } 50% { translate: 0 5px; } }
+@keyframes stk-spin { to { rotate: calc(var(--rot, 0deg) + 360deg); } }
+@keyframes stk-twinkle { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: 0.82; opacity: 0.75; } }
+@keyframes stk-on {
+  0% { opacity: 0; scale: 1.5; rotate: calc(var(--rot, 0deg) - 18deg); }
+  70% { opacity: 1; scale: 0.94; }
+  100% { opacity: 1; scale: 1; rotate: var(--rot, 0deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stk--bob { animation: stk-bob 5s ease-in-out infinite; }
+  .stk--gear.stk--bob { animation: stk-spin 14s linear infinite; }
+  .stk--sparkle.stk--bob, .stk--sparkles.stk--bob { animation: stk-twinkle 3.2s ease-in-out infinite; }
+  /* website: stickers slap on when their block scrolls into view */
+  .reveal .stk { opacity: 0; }
+  .reveal.is-in .stk { animation: stk-on 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both; }
+}
+
+/* small screens (the website; slides scale as a whole, so they keep their stickers) */
+@media (max-width: 700px) {
+  body:not(:has(.stage)) .stk { --w: 54px !important; }
+  body:not(:has(.stage)) .stk--opt { display: none; }
+}
+@media print { .stk { display: none; } }
+
+/* website: the gold star from the Canva page headers, in place of the small sparkle */
+.section-head::after {
+  background: url("../img/stickers/star.webp") center / contain no-repeat !important; clip-path: none !important;
+  width: 3.1rem !important; height: 3.1rem !important; top: -1.9rem !important; rotate: 10deg;
+  filter: drop-shadow(1px 2px 1.5px rgb(43 36 22 / 0.22));
+}
+.footer .wrap { position: relative; }
+
+/* slides: stickers slap on a moment after the slide comes in */
+@media (prefers-reduced-motion: no-preference) {
+  .slide .stk { opacity: 0; }
+  .slide.is-active .stk { animation: stk-on 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both; }
+  .slide.is-active .stk--bob { animation: stk-on 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both, stk-bob 5s ease-in-out 1.6s infinite; }
+  .slide.is-active .stk--gear.stk--bob { animation: stk-on 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both, stk-spin 14s linear 1.6s infinite; }
+  .slide.is-active .stk--sparkle.stk--bob, .slide.is-active .stk--sparkles.stk--bob { animation: stk-on 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both, stk-twinkle 3.2s ease-in-out 1.6s infinite; }
+}
