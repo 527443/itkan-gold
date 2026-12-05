@@ -1,0 +1,76 @@
+/* Gold robotics scrapbook theme for the main slide show, matching the Canva
+   portfolio. Only slides/index.html loads this file, so the Behind the Bot
+   slides (which share slides.css) keep their own look. Sizes are stage pixels. */
+
+:root {
+  --paper: #efe4c9; --paper-light: #fffdf6;
+  --sb-line: #2b2416; --sb-gold: #d9a920; --sb-black: #1d1a14; --sb-tag: #ecc548;
+  --sb-tape-path: polygon(0 0, 100% 0, 97% 17%, 100% 33%, 97% 50%, 100% 67%, 97% 83%, 100% 100%, 0 100%, 3% 83%, 0 67%, 3% 50%, 0 33%, 3% 17%);
+}
+
+/* graph paper */
+.stage {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgb(214 189 133 / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(214 189 133 / 0.55) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* hex nut (top left) and sparkle (top right) on each paper slide */
+.slide:not(.slide--ink):not(.slide--quote)::before,
+.slide:not(.slide--ink):not(.slide--quote)::after { content: ""; position: absolute; top: 14px; pointer-events: none; }
+.slide:not(.slide--ink):not(.slide--quote)::before {
+  left: 16px; width: 46px; height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 95'%3E%3Cpath d='M25 0L75 0L100 43L75 87L25 87L0 43ZM50 25A18 18 0 1 0 50 61A18 18 0 1 0 50 25Z' fill='none' stroke='%239a7400' stroke-width='9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.slide:not(.slide--ink):not(.slide--quote)::after {
+  right: 22px; width: 40px; height: 40px; background: #d4a514;
+  clip-path: path("M20 0C22 16 24 18 40 20C24 22 22 24 20 40C18 24 16 22 0 20C16 18 18 16 20 0Z");
+}
+
+/* section kicker becomes the gold arrow tag; headline rule turns gold */
+.kicker {
+  display: inline-block; color: var(--ink); background: var(--sb-tag);
+  padding: 6px 44px 6px 14px;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+}
+.slide--ink .kicker { color: var(--ink); background: var(--sb-tag); }
+h2 { border-bottom: 3px solid var(--gold-deep); }
+
+/* cards: cream, thin outline, offset backing card, washi tape */
+.card, .pipe, .s-media--cad {
+  position: relative; overflow: visible; background: var(--paper-light);
+  border: 2px solid var(--sb-line); border-radius: 4px; box-shadow: 12px 12px 0 var(--sb-gold);
+}
+.card:nth-child(even) { box-shadow: 12px 12px 0 var(--sb-black); }
+.cards--photo .card { overflow: visible; }
+.cards--photo .card img { border-bottom: 2px solid var(--sb-line); }
+.card::after, .pipe::after, .s-media--cad::after {
+  content: ""; position: absolute; z-index: 3; top: -12px; left: -26px; width: 100px; height: 30px; rotate: -35deg;
+  background: rgb(240 198 60 / 0.85); clip-path: var(--sb-tape-path);
+}
+.card:nth-child(even)::after { left: auto; right: -26px; rotate: 35deg; background: rgb(29 26 20 / 0.85); }
+
+/* photos: white polaroid frames, slightly tilted, tape across the top */
+/* the white border is the frame; overflow stays hidden so the slow zoom stays inside it */
+.s-media--photo {
+  background: #fff; border: 14px solid #fff; outline: 1px solid #d8ccb0;
+  box-shadow: 0 6px 18px rgb(43 36 22 / 0.22); rotate: 1.5deg;
+}
+.slide--ink .s-media--photo { border-color: #fff; box-shadow: 0 6px 18px rgb(0 0 0 / 0.5); }
+.kicker { align-self: flex-start; justify-self: start; }
+.people img, .people .initial { background: #fff; padding: 8px; border: 1px solid #d8ccb0; border-radius: 0; box-shadow: 0 4px 12px rgb(43 36 22 / 0.18); }
+.people .initial { background: var(--sb-tag); }
+.people li:nth-child(odd) img { rotate: -1.5deg; }
+.people li:nth-child(even) img { rotate: 1.5deg; }
+.people--13 img { border-radius: 50%; padding: 5px; }
+
+/* small parts */
+.stats { border: 2px solid var(--sb-line); background: var(--sb-line); box-shadow: 12px 12px 0 var(--sb-gold); }
+.stats div { background: var(--paper-light); }
+.stats div:first-child { background: var(--sb-black); }
+.flow li { background: var(--paper-light); border-color: var(--sb-line); }
+.pipe-row span { background: var(--sb-tag); border-width: 2px; }
+.t-name { border-color: var(--sb-line); }
+.slide--ink, .slide--quote { background-color: var(--sb-black); }
